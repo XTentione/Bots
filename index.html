@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlgoEdge | Premium Forex Trading Bots</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>AlgoEdge</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#bots">Bots</a>
+        <a href="#performance">Performance</a>
+        <a href="#how">How It Works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#bots" class="btn btn-primary nav-cta">Get a Bot</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="pill"><i class="fa-solid fa-bolt"></i> Built for MT4 & MT5</span>
+      <h1>Automate Your Forex Trading with <span class="gradient-text">Proven Algo Bots</span></h1>
+      <p class="hero-sub">
+        Battle-tested Expert Advisors engineered for consistency, risk control, and
+        hands-free execution. No hype — just disciplined automation.
+      </p>
+      <div class="hero-actions">
+        <a href="#bots" class="btn btn-primary btn-lg">Browse Bots <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#performance" class="btn btn-ghost btn-lg">See Performance</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong data-count="12">0</strong><span>EAs Live</span></div>
+        <div class="stat"><strong data-count="2400" data-suffix="+">0</strong><span>Traders</span></div>
+        <div class="stat"><strong data-count="99" data-suffix=".9%">0</strong><span>Uptime</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <section class="trust-bar">
+    <div class="trust-inner">
+      <span><i class="fa-solid fa-shield-halved"></i> Licensed & Encrypted</span>
+      <span><i class="fa-solid fa-lock"></i> Secure Checkout</span>
+      <span><i class="fa-solid fa-headset"></i> 24/7 Support</span>
+      <span><i class="fa-solid fa-rotate-left"></i> 7-Day Guarantee</span>
+    </div>
+  </section>
+
+  <!-- BOTS -->
+  <section class="section" id="bots">
+    <div class="section-head">
+      <span class="eyebrow">Our Collection</span>
+      <h2>Expert Advisors Built to Perform</h2>
+      <p>Each bot is tuned for a specific market condition. Pick the one that fits your style.</p>
+    </div>
+
+    <div class="bots-grid" id="botsGrid">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- PERFORMANCE -->
+  <section class="section section-dark" id="performance">
+    <div class="section-head">
+      <span class="eyebrow">Transparency</span>
+      <h2>Real Performance Data</h2>
+      <p>Verified backtest and live results. Past performance does not guarantee future returns.</p>
+    </div>
+
+    <div class="perf-grid">
+      <div class="perf-card">
+        <div class="perf-top">
+          <h3>AlgoEdge Scalper</h3>
+          <span class="badge badge-green">Live</span>
+        </div>
+        <div class="perf-metric">
+          <span class="metric-label">30-Day Return</span>
+          <span class="metric-value positive">+18.4%</span>
+        </div>
+        <div class="perf-metric">
+          <span class="metric-label">Max Drawdown</span>
+          <span class="metric-value">4.2%</span>
+        </div>
+        <div class="perf-metric">
+          <span class="metric-label">Win Rate</span>
+          <span class="metric-value">72%</span>
+        </div>
+        <div class="sparkline" data-points="20,32,28,45,40,55,50,68,60,75,70,85"></div>
+      </div>
+
+      <div class="perf-card">
+        <div class="perf-top">
+          <h3>AlgoEdge Trend</h3>
+          <span class="badge badge-green">Live</span>
+        </div>
+        <div class="perf-metric">
+          <span class="metric-label">30-Day Return</span>
+          <span class="metric-value positive">+12.1%</span>
+        </div>
+        <div class="perf-metric">
+          <span class="metric-label">Max Drawdown</span>
+          <span class="metric-value">6.8%</span>
+        </div>
+        <div class="perf-metric">
+          <span class="metric-label">Win Rate</span>
+          <span class="metric-value">64%</span>
+        </div>
+        <div class="sparkline" data-points="10,22,20,35,30,45,42,58,50,62,60,70"></div>
+      </div>
+
+      <div class="perf-card">
+        <div class="perf-top">
+          <h3>AlgoEdge Grid</h3>
+          <span class="badge badge-amber">Backtest</span>
+        </div>
+        <div class="perf-metric">
+          <span class="metric-label">30-Day Return</span>
+          <span class="metric-value positive">+9.7%</span>
+        </div>
+        <div class="perf-metric">
+          <span class="metric-label">Max Drawdown</span>
+          <span class="metric-value">8.1%</span>
+        </div>
+        <div class="perf-metric">
+          <span class="metric-label">Win Rate</span>
+          <span class="metric-value">81%</span>
+        </div>
+        <div class="sparkline" data-points="15,18,25,22,38,35,48,45,58,55,65,72"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="section-head">
+      <span class="eyebrow">Simple Setup</span>
+      <h2>Running in 4 Steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Choose a Bot</h3>
+        <p>Pick the EA that matches your risk profile and trading style.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Secure Checkout</h3>
+        <p>Pay via M-Pesa or PayPal. Instant license key delivered to your email.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Install & Activate</h3>
+        <p>Drop the .ex4/.ex5 file into MT4/MT5, paste your key, done.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Let It Trade</h3>
+        <p>Run it on a VPS and monitor from anywhere. No screen-watching required.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-dark" id="faq">
+    <div class="section-head">
+      <span class="eyebrow">Questions</span>
+      <h2>Frequently Asked</h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="section-head">
+      <span class="eyebrow">Get in Touch</span>
+      <h2>Need Help Choosing?</h2>
+      <p>Tell us your broker, balance, and risk appetite. We'll recommend the right bot.</p>
+    </div>
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="form-row">
+        <input type="text" name="name" placeholder="Your name" required />
+        <input type="email" name="email" placeholder="Email address" required />
+      </div>
+      <select name="interest" required>
+        <option value="">Which bot are you interested in?</option>
+        <option>AlgoEdge Scalper</option>
+        <option>AlgoEdge Trend</option>
+        <option>AlgoEdge Grid</option>
+        <option>Not sure — need advice</option>
+      </select>
+      <textarea name="message" rows="5" placeholder="Tell us about your setup..." required></textarea>
+      <button type="submit" class="btn btn-primary btn-lg">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+      <p class="form-note" id="formNote"></p>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>AlgoEdge</span>
+        </a>
+        <p>Automated trading tools for serious traders. Built with discipline, not promises.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <a href="#bots">Scalper</a>
+        <a href="#bots">Trend</a>
+        <a href="#bots">Grid</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#how">How It Works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Risk Disclaimer</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Refund Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 AlgoEdge. All rights reserved.</p>
+      <p class="disclaimer">
+        <strong>Risk Warning:</strong> Trading Forex and CFDs carries a high level of risk and may
+        not be suitable for all investors. Past performance does not guarantee future results.
+        You may lose more than your initial investment.
+      </p>
+    </div>
+  </footer>
+
+  <!-- PAYMENT MODAL -->
+  <div class="modal-overlay" id="paymentModal">
+    <div class="modal-content">
+      <button class="close-modal" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-header">
+        <h2>Complete Your Purchase</h2>
+        <p id="modalBotName">AlgoEdge Bot</p>
+        <h3 class="modal-price" id="modalBotPrice">$0</h3>
+      </div>
+      
+      <div class="payment-options">
+        <!-- PayPal Option -->
+        <a href="#" id="paypalBtn" target="_blank" class="pay-btn paypal">
+          <i class="fa-brands fa-paypal"></i> Pay with PayPal
+        </a>
+        
+        <!-- M-Pesa Option -->
+        <button id="mpesaBtn" class="pay-btn mpesa">
+          <i class="fa-solid fa-mobile-screen"></i> Pay with M-Pesa
+        </button>
+      </div>
+
+      <!-- M-Pesa Instructions (Hidden by default) -->
+      <div class="mpesa-instructions" id="mpesaInstructions" style="display: none;">
+        <h4>Pay via M-Pesa</h4>
+        <p style="margin-bottom: 15px; font-size: 0.9rem;">Enter your M-Pesa phone number below. You will receive a prompt on your phone to enter your PIN.</p>
+        
+        <input type="tel" id="mpesaPhone" placeholder="e.g. 0712345678" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: white; margin-bottom: 12px; outline: none;" />
+        
+        <button id="triggerStkBtn" class="pay-btn mpesa" style="width: 100%;">
+          Send Payment Prompt
+        </button>
+        
+        <p id="mpesaStatus" style="font-size: 0.85rem; text-align: center; margin-top: 10px; color: var(--amber);"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
