@@ -25,7 +25,7 @@ const BOTS = [
   {
     name: "AlgoEdge Grid",
     desc: "Controlled grid EA with drawdown protection. Best for ranging pairs like AUD/CAD.",
-    image: "https://images.unsplash.com/photo-1642390093265-357499b8cbb3?q=80&w=600&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1535320903710-d993d3d77d29?q=80&w=600&auto=format&fit=crop",
     icon: "fa-table-cells-large",
     platform: "MT4",
     pairs: "AUDCAD, NZDCAD",
@@ -169,14 +169,15 @@ function renderFAQ() {
   });
 }
 
-/* ===================== NAVBAR ===================== */
+/* ===================== NAVBAR (UPDATED SCROLL LOGIC) ===================== */
 function initNavbar() {
-  const navbar = document.getElementById("navbar");
+  const topHeader = document.getElementById("top-header");
   const hamburger = document.getElementById("hamburger");
   const navLinks = document.getElementById("navLinks");
 
   window.addEventListener("scroll", () => {
-    navbar.classList.toggle("scrolled", window.scrollY > 40);
+    // Toggle 'scrolled' on the top-header instead of navbar
+    topHeader.classList.toggle("scrolled", window.scrollY > 40);
   });
 
   if (hamburger && navLinks) {
@@ -336,10 +337,8 @@ function openPaymentModal(botName, botPrice) {
   document.getElementById("modalBotPrice").textContent = `$${botPrice}`;
   document.getElementById("mpesaInstructions").style.display = "none";
   
-  // Update the manual M-Pesa text with the price
   document.getElementById("mpesaAmountText").textContent = `$${botPrice}`;
 
-  // Set PayPal Link with your email
   const paypalBtn = document.getElementById("paypalBtn");
   paypalBtn.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=lilacflame47@gmail.com&item_name=${encodeURIComponent(botName)}&amount=${botPrice}&currency_code=USD`;
 
@@ -369,6 +368,17 @@ function initPaymentModal() {
   });
 }
 
+/* ===================== LEGAL MODALS ===================== */
+function openLegal(type) {
+  const modal = document.getElementById(`${type}Modal`);
+  if (modal) modal.classList.add("active");
+}
+
+function closeLegal(type) {
+  const modal = document.getElementById(`${type}Modal`);
+  if (modal) modal.classList.remove("active");
+}
+
 /* ===================== INITIALIZATION ===================== */
 document.addEventListener("DOMContentLoaded", () => {
   renderBots();
@@ -379,4 +389,51 @@ document.addEventListener("DOMContentLoaded", () => {
   initSparklines();
   initContactForm();
   initPaymentModal();
+});
+/* ===================== SCROLL TO TOP & ANIMATIONS ===================== */
+function initScrollFeatures() {
+  const scrollTopBtn = document.getElementById("scrollTopBtn");
+  
+  // Scroll to Top logic
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 500) {
+      scrollTopBtn.classList.add("active");
+    } else {
+      scrollTopBtn.classList.remove("active");
+    }
+  });
+
+  scrollTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // Fade-in animations on scroll
+  const reveals = document.querySelectorAll(".reveal");
+  
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+          revealObserver.unobserve(entry.target); // Only animate once
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+  );
+
+  reveals.forEach((el) => revealObserver.observe(el));
+}
+
+/* ===================== INITIALIZATION ===================== */
+document.addEventListener("DOMContentLoaded", () => {
+  renderBots();
+  renderFAQ();
+  initNavbar();
+  initActiveNav();
+  initCounters();
+  initSparklines();
+  initContactForm();
+  initPaymentModal();
+  initScrollFeatures(); // 👈 Added the new function here
 });

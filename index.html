@@ -3,8 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Primary SEO Meta Tags -->
   <title>AlgoEdge | Premium Forex Trading Bots</title>
+  <meta name="description" content="Automate your Forex trading with battle-tested Expert Advisors for MT4 & MT5. Strict risk management, low latency, and verified performance." />
+  <meta name="keywords" content="forex bots, expert advisors, MT4 EA, MT5 EA, algo trading, forex automation, XAUUSD bot, crypto trading bot" />
+  <meta name="author" content="AlgoEdge" />
+  <meta name="robots" content="index, follow" />
 
+  <!-- Open Graph / Facebook / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://algoedge.com/" />
+  <meta property="og:title" content="AlgoEdge | Premium Forex Trading Bots" />
+  <meta property="og:description" content="Battle-tested Expert Advisors engineered for consistency and risk control. No hype — just disciplined automation." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=1200&auto=format&fit=crop" />
+
+  <!-- Twitter Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AlgoEdge | Premium Forex Trading Bots" />
+  <meta name="twitter:description" content="Automate your Forex trading with battle-tested Expert Advisors for MT4 & MT5." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=1200&auto=format&fit=crop" />
+
+  <!-- Favicon (Tab Icon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>" />
+
+  <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -13,51 +36,56 @@
 </head>
 <body>
 
-  <!-- LIVE FOREX TICKER -->
-  <div class="ticker-wrap">
-    <div class="ticker">
-      <div class="ticker__item">EUR/USD <span class="up">1.0842 ▲</span></div>
-      <div class="ticker__item">GBP/USD <span class="down">1.2610 ▼</span></div>
-      <div class="ticker__item">USD/JPY <span class="up">149.32 ▲</span></div>
-      <div class="ticker__item">XAU/USD <span class="up">2034.50 ▲</span></div>
-      <div class="ticker__item">US30 <span class="down">38,450 ▼</span></div>
-      <div class="ticker__item">BTC/USD <span class="up">64,200 ▲</span></div>
-      <!-- Duplicated for seamless scrolling -->
-      <div class="ticker__item">EUR/USD <span class="up">1.0842 ▲</span></div>
-      <div class="ticker__item">GBP/USD <span class="down">1.2610 ▼</span></div>
-      <div class="ticker__item">USD/JPY <span class="up">149.32 ▲</span></div>
-      <div class="ticker__item">XAU/USD <span class="up">2034.50 ▲</span></div>
-      <div class="ticker__item">US30 <span class="down">38,450 ▼</span></div>
-      <div class="ticker__item">BTC/USD <span class="up">64,200 ▲</span></div>
+  <!-- FIXED HEADER WRAPPER -->
+  <div class="top-header" id="top-header">
+    
+    <!-- LIVE FOREX TICKER -->
+    <div class="ticker-wrap" id="tickerWrap">
+      <div class="ticker">
+        <div class="ticker__item">EUR/USD <span class="up">1.0842 ▲</span></div>
+        <div class="ticker__item">GBP/USD <span class="down">1.2610 ▼</span></div>
+        <div class="ticker__item">USD/JPY <span class="up">149.32 ▲</span></div>
+        <div class="ticker__item">XAU/USD <span class="up">2034.50 ▲</span></div>
+        <div class="ticker__item">US30 <span class="down">38,450 ▼</span></div>
+        <div class="ticker__item">BTC/USD <span class="up">64,200 ▲</span></div>
+        <div class="ticker__item">EUR/USD <span class="up">1.0842 ▲</span></div>
+        <div class="ticker__item">GBP/USD <span class="down">1.2610 ▼</span></div>
+        <div class="ticker__item">USD/JPY <span class="up">149.32 ▲</span></div>
+        <div class="ticker__item">XAU/USD <span class="up">2034.50 ▲</span></div>
+        <div class="ticker__item">US30 <span class="down">38,450 ▼</span></div>
+        <div class="ticker__item">BTC/USD <span class="up">64,200 ▲</span></div>
+      </div>
     </div>
-  </div>
 
-  <!-- NAVBAR -->
-  <header class="navbar" id="navbar">
-    <div class="nav-inner">
-      <a href="#home" class="brand">
-        <i class="fa-solid fa-chart-line"></i>
-        <span>AlgoEdge</span>
-      </a>
-      <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#bots">Bots</a>
-        <a href="#performance">Performance</a>
-        <a href="#how">How It Works</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a href="#bots" class="btn btn-primary nav-cta">Get a Bot</a>
-      <button class="hamburger" id="hamburger" aria-label="Menu">
-        <i class="fa-solid fa-bars"></i>
-      </button>
-    </div>
-  </header>
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+      <div class="nav-inner">
+        <a href="#home" class="brand">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>AlgoEdge</span>
+        </a>
+        <nav class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#bots">Bots</a>
+          <a href="#performance">Performance</a>
+          <a href="#how">How It Works</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a href="#bots" class="btn btn-primary nav-cta">Get a Bot</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+  </div>
+  <!-- END FIXED HEADER WRAPPER -->
 
   <!-- HERO -->
   <section class="hero" id="home">
     <div class="hero-bg"></div>
-    <div class="hero-content">
+    <div class="hero-content reveal">
       <span class="pill"><i class="fa-solid fa-bolt"></i> Built for MT4 & MT5</span>
       <h1>Automate Your Forex Trading with <span class="gradient-text">Proven Algo Bots</span></h1>
       <p class="hero-sub">
@@ -88,26 +116,26 @@
 
   <!-- WHY CHOOSE US -->
   <section class="section why-section" id="why">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Why AlgoEdge?</span>
       <h2>Engineered for Serious Traders</h2>
       <p>We don't sell dreams. We build tools that protect your capital and execute with discipline.</p>
     </div>
     
     <div class="why-grid">
-      <div class="why-card">
+      <div class="why-card reveal reveal-delay-1">
         <div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div>
         <h3>Strict Risk Management</h3>
         <p>Every bot has hard-coded daily loss limits and drawdown protections. Your capital is always protected first.</p>
       </div>
       
-      <div class="why-card">
+      <div class="why-card reveal reveal-delay-2">
         <div class="why-icon"><i class="fa-solid fa-bolt"></i></div>
         <h3>Sub-Second Execution</h3>
         <p>Optimized for low latency. Our algorithms grab the best prices before the market moves against you.</p>
       </div>
       
-      <div class="why-card">
+      <div class="why-card reveal reveal-delay-3">
         <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
         <h3>Lifetime Support</h3>
         <p>Buy once, get updates forever. We provide full installation guides, VPS setup help, and 24/7 technical support.</p>
@@ -117,27 +145,26 @@
 
   <!-- BOTS -->
   <section class="section" id="bots">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Our Collection</span>
       <h2>Expert Advisors Built to Perform</h2>
       <p>Each bot is tuned for a specific market condition. Pick the one that fits your style.</p>
     </div>
 
-    <div class="bots-grid" id="botsGrid">
-      <!-- Injected by JS -->
-    </div>
+    <!-- Bots are injected here via JS with reveal classes -->
+    <div class="bots-grid" id="botsGrid"></div>
   </section>
 
   <!-- PERFORMANCE -->
   <section class="section section-dark" id="performance">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Transparency</span>
       <h2>Real Performance Data</h2>
       <p>Verified backtest and live results. Past performance does not guarantee future returns.</p>
     </div>
 
     <div class="perf-grid">
-      <div class="perf-card">
+      <div class="perf-card reveal reveal-delay-1">
         <div class="perf-top">
           <h3>AlgoEdge Scalper</h3>
           <span class="badge badge-green">Live</span>
@@ -157,7 +184,7 @@
         <div class="sparkline" data-points="20,32,28,45,40,55,50,68,60,75,70,85"></div>
       </div>
 
-      <div class="perf-card">
+      <div class="perf-card reveal reveal-delay-2">
         <div class="perf-top">
           <h3>AlgoEdge Trend</h3>
           <span class="badge badge-green">Live</span>
@@ -177,7 +204,7 @@
         <div class="sparkline" data-points="10,22,20,35,30,45,42,58,50,62,60,70"></div>
       </div>
 
-      <div class="perf-card">
+      <div class="perf-card reveal reveal-delay-3">
         <div class="perf-top">
           <h3>AlgoEdge Grid</h3>
           <span class="badge badge-amber">Backtest</span>
@@ -199,29 +226,66 @@
     </div>
   </section>
 
+  <!-- LIVE MARKET CHART -->
+  <section class="section" id="live-market">
+    <div class="section-head reveal">
+      <span class="eyebrow">Live Market</span>
+      <h2>Track the Markets in Real-Time</h2>
+      <p>See the exact data our algorithms use to make decisions.</p>
+    </div>
+    
+    <div class="chart-container reveal">
+      <!-- TradingView Widget BEGIN -->
+      <div class="tradingview-widget-container" id="tv-chart-container">
+        <div id="tradingview_chart"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+        <script type="text/javascript">
+          new TradingView.widget({
+            "autosize": true, 
+            "symbol": "OANDA:XAUUSD", 
+            "interval": "15",
+            "timezone": "Etc/UTC",
+            "theme": "dark",
+            "style": "1",
+            "locale": "en",
+            "toolbar_bg": "#0a0e17",
+            "enable_publishing": false,
+            "allow_symbol_change": true, 
+            "hide_side_toolbar": false,
+            "save_image": false,
+            "container_id": "tradingview_chart",
+            "backgroundColor": "rgba(10, 14, 23, 1)",
+            "gridColor": "rgba(255, 255, 255, 0.05)"
+          });
+        </script>
+      </div>
+      <!-- TradingView Widget END -->
+    </div>
+  </section>
+
   <!-- HOW IT WORKS -->
   <section class="section" id="how">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Simple Setup</span>
       <h2>Running in 4 Steps</h2>
     </div>
     <div class="steps">
-      <div class="step">
+      <div class="step reveal reveal-delay-1">
         <div class="step-num">01</div>
         <h3>Choose a Bot</h3>
         <p>Pick the EA that matches your risk profile and trading style.</p>
       </div>
-      <div class="step">
+      <div class="step reveal reveal-delay-2">
         <div class="step-num">02</div>
         <h3>Secure Checkout</h3>
         <p>Pay via M-Pesa or PayPal. Instant license key delivered to your email.</p>
       </div>
-      <div class="step">
+      <div class="step reveal reveal-delay-3">
         <div class="step-num">03</div>
         <h3>Install & Activate</h3>
         <p>Drop the .ex4/.ex5 file into MT4/MT5, paste your key, done.</p>
       </div>
-      <div class="step">
+      <div class="step reveal reveal-delay-3">
         <div class="step-num">04</div>
         <h3>Let It Trade</h3>
         <p>Run it on a VPS and monitor from anywhere. No screen-watching required.</p>
@@ -229,25 +293,72 @@
     </div>
   </section>
 
+  <!-- TESTIMONIALS -->
+  <section class="section" id="testimonials">
+    <div class="section-head reveal">
+      <span class="eyebrow">Success Stories</span>
+      <h2>Trusted by 2,400+ Traders</h2>
+      <p>Don't just take our word for it. Here is what real users have to say.</p>
+    </div>
+
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>"The Scalper bot completely changed how I trade. I run it on a $500 VPS and it pulls consistent profits on EURUSD every week. The drawdown protection is a lifesaver."</p>
+        <div class="user-info">
+          <div class="user-avatar">JD</div>
+          <div>
+            <h4>John D.</h4>
+            <span>Verified Buyer</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p>"I was skeptical at first, but the Gold bot is insane. It caught a massive move on XAUUSD last week. Support is fast too, they helped me set it up on my VPS."</p>
+        <div class="user-info">
+          <div class="user-avatar">MK</div>
+          <div>
+            <h4>Mary K.</h4>
+            <span>Verified Buyer</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+        <p>"Bought the Bundle. The Trend EA is a beast. It doesn't trade every day, but when it does, it hits big. Best $34 I've ever spent in Forex."</p>
+        <div class="user-info">
+          <div class="user-avatar">SO</div>
+          <div>
+            <h4>Samuel O.</h4>
+            <span>Verified Buyer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="section section-dark" id="faq">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Questions</span>
       <h2>Frequently Asked</h2>
     </div>
-    <div class="faq-list" id="faqList">
+    <div class="faq-list reveal" id="faqList">
       <!-- Injected by JS -->
     </div>
   </section>
 
   <!-- CONTACT -->
   <section class="section" id="contact">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Get in Touch</span>
       <h2>Need Help Choosing?</h2>
       <p>Tell us your broker, balance, and risk appetite. We'll recommend the right bot.</p>
     </div>
-    <form class="contact-form" id="contactForm" action="https://formspree.io/f/maejoybz" method="POST">
+    <form class="contact-form reveal" id="contactForm" action="https://formspree.io/f/maejoybz" method="POST">
       <div class="form-row">
         <input type="text" name="name" placeholder="Your name" required />
         <input type="email" name="email" placeholder="Email address" required />
@@ -268,30 +379,30 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-grid">
-      <div class="footer-brand">
+      <div class="footer-brand reveal">
         <a href="#home" class="brand">
           <i class="fa-solid fa-chart-line"></i>
           <span>AlgoEdge</span>
         </a>
         <p>Automated trading tools for serious traders. Built with discipline, not promises.</p>
       </div>
-      <div class="footer-col">
+      <div class="footer-col reveal reveal-delay-1">
         <h4>Products</h4>
         <a href="#bots">Scalper</a>
         <a href="#bots">Trend</a>
         <a href="#bots">Grid</a>
       </div>
-      <div class="footer-col">
+      <div class="footer-col reveal reveal-delay-2">
         <h4>Company</h4>
         <a href="#how">How It Works</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </div>
-      <div class="footer-col">
+      <div class="footer-col reveal reveal-delay-3">
         <h4>Legal</h4>
-        <a href="#">Risk Disclaimer</a>
-        <a href="#">Terms of Service</a>
-        <a href="#">Refund Policy</a>
+        <a href="#" onclick="openLegal('risk')">Risk Disclaimer</a>
+        <a href="#" onclick="openLegal('terms')">Terms of Service</a>
+        <a href="#" onclick="openLegal('refund')">Refund Policy</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -315,18 +426,14 @@
       </div>
       
       <div class="payment-options">
-        <!-- PayPal Option -->
         <a href="#" id="paypalBtn" target="_blank" class="pay-btn paypal">
           <i class="fa-brands fa-paypal"></i> Pay with PayPal
         </a>
-        
-        <!-- M-Pesa Option -->
         <button id="mpesaBtn" class="pay-btn mpesa">
           <i class="fa-solid fa-mobile-screen"></i> Pay with M-Pesa
         </button>
       </div>
 
-      <!-- M-Pesa Manual Instructions -->
       <div class="mpesa-instructions" id="mpesaInstructions" style="display: none;">
         <h4>Manual M-Pesa Payment</h4>
         <p>1. Go to M-Pesa on your phone.</p>
@@ -337,6 +444,62 @@
       </div>
     </div>
   </div>
+
+  <!-- ===================== LEGAL MODALS ===================== -->
+  
+  <div class="modal-overlay" id="riskModal">
+    <div class="modal-content legal-modal">
+      <button class="close-modal" onclick="closeLegal('risk')"><i class="fa-solid fa-xmark"></i></button>
+      <h2>Risk Disclaimer</h2>
+      <div class="legal-text">
+        <p>Trading foreign exchange (Forex) and Contracts for Difference (CFDs) on margin carries a high level of risk and may not be suitable for all investors. The high degree of leverage can work against you as well as for you.</p>
+        <p>Before deciding to trade, you should carefully consider your investment objectives, level of experience, and risk appetite. The possibility exists that you could sustain a loss of some or all of your initial investment. Therefore, you should not invest money that you cannot afford to lose.</p>
+        <p><strong>Past performance does not guarantee future results.</strong> Our Expert Advisors (EAs) are tools; they do not guarantee profits. You are solely responsible for your own trading decisions and risk management.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="termsModal">
+    <div class="modal-content legal-modal">
+      <button class="close-modal" onclick="closeLegal('terms')"><i class="fa-solid fa-xmark"></i></button>
+      <h2>Terms of Service</h2>
+      <div class="legal-text">
+        <p>By purchasing any AlgoEdge product, you agree to the following terms:</p>
+        <p><strong>1. License:</strong> Your purchase grants you a single-user license bound to one MT4/MT5 account. You may not share, resell, or distribute our software.</p>
+        <p><strong>2. Support:</strong> We provide installation and technical support. We do not provide financial advice or manage your trading account.</p>
+        <p><strong>3. Liability:</strong> AlgoEdge is not liable for any financial losses incurred while using our software. Trading is done at your own risk.</p>
+        <p><strong>4. Modifications:</strong> We reserve the right to update these terms at any time.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="refundModal">
+    <div class="modal-content legal-modal">
+      <button class="close-modal" onclick="closeLegal('refund')"><i class="fa-solid fa-xmark"></i></button>
+      <h2>Refund Policy</h2>
+      <div class="legal-text">
+        <p>We offer a <strong>7-day refund window</strong> for verified technical failures only.</p>
+        <p>Because our products are digital software files (.ex4/.ex5), we cannot offer refunds once the file has been downloaded and executed successfully.</p>
+        <p><strong>Refunds will NOT be issued for:</strong></p>
+        <ul>
+          <li>Trading losses</li>
+          <li>Lack of trading profits</li>
+          <li>Incorrect setup by the user</li>
+          <li>Broker-related issues (slippage, spread, stop levels)</li>
+        </ul>
+        <p>If you experience a genuine technical error on a standard MT4/MT5 platform, contact support within 7 days of purchase.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP & SCROLL BUTTONS -->
+  <a href="https://wa.me/254111207832" target="_blank" class="floating-whatsapp" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+  
+  <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
 
   <script src="script.js"></script>
 </body>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download Your Bot | AlgoEdge</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Extra specific styles just for the download page */
+    .download-container {
+      max-width: 600px;
+      margin: 120px auto;
+      padding: 40px;
+      background: rgba(21, 28, 44, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .success-icon {
+      font-size: 4rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    .download-container h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .download-container p {
+      color: var(--muted);
+      margin-bottom: 30px;
+    }
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 18px;
+      background: var(--primary);
+      color: #04140b;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 10px;
+      text-decoration: none;
+      margin-bottom: 15px;
+      transition: all 0.3s ease;
+    }
+    .download-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    .guide-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    .guide-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="download-container">
+    <i class="fa-solid fa-circle-check success-icon"></i>
+    <h1>Payment Successful!</h1>
+    <p>Thank you for choosing AlgoEdge. Your license key has been sent to your email.</p>
+    
+    <!-- This is where you put the actual bot file. For now, it's a placeholder -->
+    <a href="killer.py" class="download-btn" download>
+      <i class="fa-solid fa-download"></i> Download AlgoEdge EA (.ex5)
+    </a>
+    
+    <a href="#" class="guide-link" target="_blank">
+      <i class="fa-solid fa-book"></i> Read the Installation Guide
+    </a>
+
+    <br><br>
+    <hr style="border: none; border-top: 1px solid var(--border); margin: 20px 0;">
+    <p style="font-size: 0.85rem;">Need help? Contact support at <strong>lilacflame47@gmail.com</strong></p>
+    <a href="index.html" class="btn btn-ghost" style="margin-top: 15px;">Return to Homepage</a>
+  </div>
+
+</body>
+</html>
