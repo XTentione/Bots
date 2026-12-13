@@ -3,6 +3,7 @@ const BOTS = [
   {
     name: "AlgoEdge Scalper",
     desc: "High-frequency scalping EA for EUR/USD & GBP/USD. Trades M5, exits fast, minimal overnight risk.",
+    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=600&auto=format&fit=crop",
     icon: "fa-bolt",
     platform: "MT4 / MT5",
     pairs: "EURUSD, GBPUSD",
@@ -13,6 +14,7 @@ const BOTS = [
   {
     name: "AlgoEdge Trend",
     desc: "Swing trend-following bot for H1 & H4. Rides momentum with tight trailing stops.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=600&auto=format&fit=crop",
     icon: "fa-arrow-trend-up",
     platform: "MT4 / MT5",
     pairs: "XAUUSD, US30",
@@ -23,6 +25,7 @@ const BOTS = [
   {
     name: "AlgoEdge Grid",
     desc: "Controlled grid EA with drawdown protection. Best for ranging pairs like AUD/CAD.",
+    image: "https://images.unsplash.com/photo-1642390093265-357499b8cbb3?q=80&w=600&auto=format&fit=crop",
     icon: "fa-table-cells-large",
     platform: "MT4",
     pairs: "AUDCAD, NZDCAD",
@@ -33,6 +36,7 @@ const BOTS = [
   {
     name: "AlgoEdge News",
     desc: "Fires trades around high-impact news releases with sub-second execution. Requires low-latency VPS.",
+    image: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?q=80&w=600&auto=format&fit=crop",
     icon: "fa-newspaper",
     platform: "MT5",
     pairs: "All majors",
@@ -43,6 +47,7 @@ const BOTS = [
   {
     name: "AlgoEdge Gold",
     desc: "Dedicated XAU/USD EA tuned for gold's volatility. Aggressive but guarded by daily loss cap.",
+    image: "https://images.unsplash.com/photo-1610375461246-83df859d849d?q=80&w=600&auto=format&fit=crop",
     icon: "fa-coins",
     platform: "MT4 / MT5",
     pairs: "XAUUSD",
@@ -53,6 +58,7 @@ const BOTS = [
   {
     name: "AlgoEdge Bundle",
     desc: "All five EAs in one package. Diversify across strategies and get free lifetime updates.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=600&auto=format&fit=crop",
     icon: "fa-box-open",
     platform: "MT4 / MT5",
     pairs: "Multi",
@@ -97,7 +103,14 @@ function renderBots() {
   grid.innerHTML = BOTS.map((bot) => `
     <article class="bot-card ${bot.featured ? "featured" : ""}">
       ${bot.tag ? `<span class="bot-tag">${bot.tag}</span>` : ""}
-      <div class="bot-icon"><i class="fa-solid ${bot.icon}"></i></div>
+      
+      <div class="bot-image-wrapper">
+        <img src="${bot.image}" alt="${bot.name} Chart" class="bot-image">
+        <div class="bot-image-overlay">
+           <i class="fa-solid fa-chart-line"></i> Live Chart Preview
+        </div>
+      </div>
+
       <h3>${bot.name}</h3>
       <p class="bot-desc">${bot.desc}</p>
       <div class="bot-meta">
@@ -285,7 +298,6 @@ function initContactForm() {
     const formData = new FormData(form);
     const submitBtn = form.querySelector('button[type="submit"]');
     
-    // Show loading state
     const originalBtnText = submitBtn.innerHTML;
     submitBtn.innerHTML = "Sending...";
     submitBtn.disabled = true;
@@ -320,21 +332,17 @@ function initContactForm() {
 function openPaymentModal(botName, botPrice) {
   const modal = document.getElementById("paymentModal");
   
-  // Set text
   document.getElementById("modalBotName").textContent = botName;
   document.getElementById("modalBotPrice").textContent = `$${botPrice}`;
-  
-  // Hide instructions by default when opening
   document.getElementById("mpesaInstructions").style.display = "none";
   
-  // Update manual M-Pesa text with the price
+  // Update the manual M-Pesa text with the price
   document.getElementById("mpesaAmountText").textContent = `$${botPrice}`;
 
   // Set PayPal Link with your email
   const paypalBtn = document.getElementById("paypalBtn");
   paypalBtn.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=lilacflame47@gmail.com&item_name=${encodeURIComponent(botName)}&amount=${botPrice}&currency_code=USD`;
 
-  // Show modal
   modal.classList.add("active");
 }
 
@@ -344,7 +352,6 @@ function initPaymentModal() {
   const mpesaBtn = document.getElementById("mpesaBtn");
   const mpesaInstructions = document.getElementById("mpesaInstructions");
 
-  // Close modal events
   closeBtn.addEventListener("click", () => {
     modal.classList.remove("active");
   });
@@ -353,7 +360,6 @@ function initPaymentModal() {
     if (e.target === modal) modal.classList.remove("active");
   });
 
-  // Toggle M-Pesa instructions
   mpesaBtn.addEventListener("click", () => {
     if (mpesaInstructions.style.display === "none" || mpesaInstructions.style.display === "") {
       mpesaInstructions.style.display = "block";

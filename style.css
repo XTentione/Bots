@@ -21,12 +21,13 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif; /* 👈 New Font */
+  font-family: 'Plus Jakarta Sans', sans-serif;
   background: linear-gradient(rgba(10, 14, 23, 0.85), rgba(10, 14, 23, 0.95)), 
               url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat fixed;
   color: var(--text);
   line-height: 1.6;
   overflow-x: hidden;
+  padding-top: 30px; /* Ticker space */
 }
 
 a { color: inherit; text-decoration: none; }
@@ -34,7 +35,7 @@ img { max-width: 100%; display: block; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 
 h1, h2, h3 { 
-  font-family: 'Outfit', sans-serif; /* 👈 New Font */
+  font-family: 'Outfit', sans-serif; 
   line-height: 1.2; 
   letter-spacing: -0.02em; 
 }
@@ -76,18 +77,59 @@ h1, h2, h3 {
 
 .btn-lg { padding: 15px 28px; font-size: 1rem; }
 
+/* ===================== TICKER ===================== */
+.ticker-wrap {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  overflow: hidden;
+  height: 30px;
+  background-color: #000;
+  border-bottom: 1px solid var(--border);
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+}
+
+.ticker {
+  display: inline-block;
+  white-space: nowrap;
+  padding-left: 100%;
+  animation: ticker 30s linear infinite;
+}
+
+.ticker:hover { animation-play-state: paused; }
+
+.ticker__item {
+  display: inline-block;
+  padding: 0 2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.ticker__item .up { color: var(--primary); }
+.ticker__item .down { color: var(--danger); }
+
+@keyframes ticker {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
 /* ===================== NAVBAR ===================== */
 .navbar {
   position: fixed;
-  top: 0; left: 0; right: 0;
+  top: 30px; left: 0; right: 0;
   z-index: 1000;
   padding: 16px 0;
   transition: all 0.3s ease;
-  background: rgba(10, 14, 23, 0.7);
+  background: rgba(10, 14, 23, 0.5);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid transparent;
 }
 .navbar.scrolled {
+  top: 0;
   padding: 10px 0;
   border-bottom: 1px solid var(--border);
   background: rgba(10, 14, 23, 0.92);
@@ -107,9 +149,9 @@ h1, h2, h3 {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-weight: 700;
-  font-size: 1.35rem;
+  font-size: 1.45rem;
 }
 .brand i { color: var(--primary); }
 
@@ -154,17 +196,15 @@ h1, h2, h3 {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 120px 24px 80px;
+  padding: 150px 24px 80px;
   overflow: hidden;
 }
 
 .hero-bg {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(0, 217, 126, 0.18), transparent 45%),
-    radial-gradient(circle at 80% 30%, rgba(79, 156, 255, 0.18), transparent 45%),
-    radial-gradient(circle at 50% 90%, rgba(0, 217, 126, 0.1), transparent 50%);
+  background: radial-gradient(circle at 20% 20%, rgba(0, 217, 126, 0.15), transparent 45%),
+              radial-gradient(circle at 80% 30%, rgba(79, 156, 255, 0.15), transparent 45%);
   z-index: -1;
 }
 .hero-bg::after {
@@ -195,7 +235,7 @@ h1, h2, h3 {
   margin-bottom: 24px;
 }
 
-.hero h1 { margin-bottom: 22px; }
+.hero h1 { margin-bottom: 22px; font-size: clamp(2.2rem, 5vw, 3.8rem); }
 
 .hero-sub {
   font-size: clamp(1rem, 1.6vw, 1.15rem);
@@ -220,8 +260,9 @@ h1, h2, h3 {
 }
 .hero-stats .stat { display: flex; flex-direction: column; }
 .hero-stats strong {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 2rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
   color: var(--primary);
 }
 .hero-stats span { color: var(--muted); font-size: 0.85rem; }
@@ -256,7 +297,9 @@ h1, h2, h3 {
 }
 .section-dark {
   max-width: none;
-  background: var(--bg-alt);
+  background: rgba(10, 14, 23, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -284,6 +327,65 @@ h1, h2, h3 {
 }
 .section-head p { color: var(--muted); margin-top: 14px; }
 
+/* ===================== WHY CHOOSE US ===================== */
+.why-section { padding-top: 50px; }
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.why-card {
+  background: rgba(21, 28, 44, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px 30px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.why-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 217, 126, 0.3);
+  box-shadow: var(--shadow);
+}
+
+.why-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: var(--primary);
+  background: rgba(0, 217, 126, 0.1);
+  border: 1px solid rgba(0, 217, 126, 0.2);
+  transition: all 0.3s ease;
+}
+
+.why-card:hover .why-icon {
+  background: var(--primary);
+  color: #04140b;
+  transform: scale(1.1) rotate(5deg);
+}
+
+.why-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.why-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
 /* ===================== BOTS GRID ===================== */
 .bots-grid {
   display: grid;
@@ -292,7 +394,9 @@ h1, h2, h3 {
 }
 
 .bot-card {
-  background: var(--surface);
+  background: rgba(21, 28, 44, 0.75);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 30px;
@@ -328,19 +432,45 @@ h1, h2, h3 {
   border-radius: 100px;
   background: var(--primary);
   color: #04140b;
+  z-index: 10;
 }
 
-.bot-icon {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
+.bot-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #000;
+}
+
+.bot-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  opacity: 0.8;
+}
+
+.bot-card:hover .bot-image {
+  transform: scale(1.08);
+  opacity: 1;
+}
+
+.bot-image-overlay {
+  position: absolute;
+  bottom: 0; left: 0; width: 100%;
+  padding: 8px 12px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.9));
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 600;
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  background: linear-gradient(135deg, rgba(0,217,126,0.2), rgba(79,156,255,0.2));
-  color: var(--primary);
-  margin-bottom: 20px;
+  gap: 6px;
+  pointer-events: none;
 }
 
 .bot-card h3 { font-size: 1.35rem; margin-bottom: 8px; }
@@ -364,7 +494,7 @@ h1, h2, h3 {
   padding-top: 20px;
   border-top: 1px solid var(--border);
 }
-.bot-price { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; }
+.bot-price { font-family: 'Outfit', sans-serif; font-size: 1.8rem; font-weight: 600; }
 .bot-price small { color: var(--muted); font-size: 0.75rem; font-weight: 400; display: block; }
 
 /* ===================== PERFORMANCE ===================== */
@@ -374,7 +504,9 @@ h1, h2, h3 {
   gap: 24px;
 }
 .perf-card {
-  background: var(--surface);
+  background: rgba(21, 28, 44, 0.75);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 28px;
@@ -425,7 +557,9 @@ h1, h2, h3 {
   gap: 24px;
 }
 .step {
-  background: var(--surface);
+  background: rgba(21, 28, 44, 0.75);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 30px;
@@ -435,7 +569,7 @@ h1, h2, h3 {
 .step:hover { border-color: rgba(0, 217, 126, 0.35); transform: translateY(-4px); }
 
 .step-num {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 2.2rem;
   font-weight: 700;
   color: rgba(0, 217, 126, 0.25);
@@ -448,7 +582,9 @@ h1, h2, h3 {
 .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
 
 .faq-item {
-  background: var(--surface);
+  background: rgba(21, 28, 44, 0.75);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -483,7 +619,9 @@ h1, h2, h3 {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  background: var(--surface);
+  background: rgba(21, 28, 44, 0.75);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 32px;
@@ -515,7 +653,9 @@ h1, h2, h3 {
 
 /* ===================== FOOTER ===================== */
 .footer {
-  background: var(--bg-alt);
+  background: rgba(10, 14, 23, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-top: 1px solid var(--border);
   padding: 60px 24px 30px;
 }
@@ -595,7 +735,7 @@ h1, h2, h3 {
 .modal-header { text-align: center; margin-bottom: 24px; }
 .modal-header h2 { font-size: 1.4rem; margin-bottom: 8px; }
 .modal-header p { color: var(--muted); font-size: 0.95rem; }
-.modal-price { font-size: 2.5rem; color: var(--primary); margin-top: 10px; font-family: 'Space Grotesk', sans-serif; }
+.modal-price { font-size: 2.5rem; color: var(--primary); margin-top: 10px; font-family: 'Outfit', sans-serif; font-weight: 700; }
 
 .payment-options {
   display: flex;
@@ -664,83 +804,5 @@ h1, h2, h3 {
 @media (max-width: 520px) {
   .footer-grid { grid-template-columns: 1fr; }
   .section { padding: 70px 20px; }
-  .hero { padding-top: 100px; }
-}
-/* ===================== TRANSPARENT SECTIONS ===================== */
-/* Makes the dark sections semi-transparent so the background shows through */
-.section-dark {
-  background: rgba(10, 14, 23, 0.6);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-/* Makes the navbar semi-transparent */
-.navbar {
-  background: rgba(10, 14, 23, 0.5);
-}
-
-.navbar.scrolled {
-  background: rgba(10, 14, 23, 0.85);
-}
-
-/* Makes the footer semi-transparent */
-.footer {
-  background: rgba(10, 14, 23, 0.8);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-/* Makes the bot cards slightly transparent so they look like glass */
-.bot-card, .perf-card, .step, .faq-item, .contact-form {
-  background: rgba(21, 28, 44, 0.75);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-}
-
-/* Optional: Updates the hero background so it doesn't double-up on the gradient */
-.hero-bg {
-  background: radial-gradient(circle at 20% 20%, rgba(0, 217, 126, 0.15), transparent 45%),
-              radial-gradient(circle at 80% 30%, rgba(79, 156, 255, 0.15), transparent 45%);
-}
-/* 1. Brand Logo */
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: 'Outfit', sans-serif;
-  font-weight: 700;
-  font-size: 1.45rem; /* Slightly bigger for the new font */
-}
-
-/* 2. Hero Stats */
-.hero-stats strong {
-  font-family: 'Outfit', sans-serif;
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: var(--primary);
-}
-
-/* 3. Bot Prices */
-.bot-price { 
-  font-family: 'Outfit', sans-serif; 
-  font-size: 1.8rem; 
-  font-weight: 600;
-}
-
-/* 4. Step Numbers (01, 02, 03) */
-.step-num {
-  font-family: 'Outfit', sans-serif;
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: rgba(0, 217, 126, 0.25);
-  margin-bottom: 14px;
-}
-
-/* 5. Modal Price */
-.modal-price { 
-  font-family: 'Outfit', sans-serif; 
-  font-size: 2.5rem; 
-  font-weight: 700;
-  color: var(--primary); 
-  margin-top: 10px; 
+  .hero { padding-top: 120px; }
 }
