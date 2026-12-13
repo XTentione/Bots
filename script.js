@@ -6,7 +6,7 @@ const BOTS = [
     icon: "fa-bolt",
     platform: "MT4 / MT5",
     pairs: "EURUSD, GBPUSD",
-    price: 149,
+    price: 10,
     tag: "Best Seller",
     featured: true,
   },
@@ -16,7 +16,7 @@ const BOTS = [
     icon: "fa-arrow-trend-up",
     platform: "MT4 / MT5",
     pairs: "XAUUSD, US30",
-    price: 199,
+    price: 15,
     tag: "",
     featured: false,
   },
@@ -26,7 +26,7 @@ const BOTS = [
     icon: "fa-table-cells-large",
     platform: "MT4",
     pairs: "AUDCAD, NZDCAD",
-    price: 129,
+    price: 12,
     tag: "",
     featured: false,
   },
@@ -36,7 +36,7 @@ const BOTS = [
     icon: "fa-newspaper",
     platform: "MT5",
     pairs: "All majors",
-    price: 249,
+    price: 24,
     tag: "Advanced",
     featured: false,
   },
@@ -46,7 +46,7 @@ const BOTS = [
     icon: "fa-coins",
     platform: "MT4 / MT5",
     pairs: "XAUUSD",
-    price: 179,
+    price: 17,
     tag: "Popular",
     featured: false,
   },
@@ -56,7 +56,7 @@ const BOTS = [
     icon: "fa-box-open",
     platform: "MT4 / MT5",
     pairs: "Multi",
-    price: 499,
+    price: 34,
     tag: "Save 40%",
     featured: true,
   },
@@ -113,7 +113,6 @@ function renderBots() {
     </article>
   `).join("");
 
-  // Attach buy handlers
   grid.querySelectorAll(".buy-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       openPaymentModal(btn.dataset.bot, btn.dataset.price);
@@ -138,20 +137,17 @@ function renderFAQ() {
     </div>
   `).join("");
 
-  // Accordion logic
   list.querySelectorAll(".faq-q").forEach((btn) => {
     btn.addEventListener("click", () => {
       const item = btn.parentElement;
       const answer = item.querySelector(".faq-a");
       const isOpen = item.classList.contains("open");
 
-      // Close all
       list.querySelectorAll(".faq-item").forEach((el) => {
         el.classList.remove("open");
         el.querySelector(".faq-a").style.maxHeight = null;
       });
 
-      // Open clicked (if it was closed)
       if (!isOpen) {
         item.classList.add("open");
         answer.style.maxHeight = answer.scrollHeight + "px";
@@ -277,29 +273,46 @@ function initSparklines() {
   });
 }
 
-/* ===================== CONTACT FORM ===================== */
+/* ===================== CONTACT FORM (Formspree) ===================== */
 function initContactForm() {
   const form = document.getElementById("contactForm");
   const note = document.getElementById("formNote");
   if (!form) return;
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    
+    const formData = new FormData(form);
+    const submitBtn = form.querySelector('button[type="submit"]');
+    
+    // Show loading state
+    const originalBtnText = submitBtn.innerHTML;
+    submitBtn.innerHTML = "Sending...";
+    submitBtn.disabled = true;
 
-    const name = form.name.value.trim();
-    const email = form.email.value.trim();
-    const message = form.message.value.trim();
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
 
-    if (!name || !email || !message) {
-      note.style.color = "#ff5468";
-      note.textContent = "Please fill in all required fields.";
-      return;
+      if (response.ok) {
+        note.style.color = "var(--primary)";
+        note.textContent = "Message sent successfully! We'll reply within 24 hours.";
+        form.reset();
+      } else {
+        note.style.color = "var(--danger)";
+        note.textContent = "Oops! There was a problem sending your message.";
+      }
+    } catch (error) {
+      note.style.color = "var(--danger)";
+      note.textContent = "Network error. Please try again.";
+    } finally {
+      submitBtn.innerHTML = originalBtnText;
+      submitBtn.disabled = false;
+      setTimeout(() => { note.textContent = ""; }, 5000);
     }
-
-    // Placeholder — replace with real submission (Formspree, backend, etc.)
-    note.style.color = "#00d97e";
-    note.textContent = `Thanks, ${name}! We'll reply to ${email} within 24 hours.`;
-    form.reset();
   });
 }
 
@@ -313,12 +326,13 @@ function openPaymentModal(botName, botPrice) {
   
   // Hide instructions by default when opening
   document.getElementById("mpesaInstructions").style.display = "none";
-  document.getElementById("mpesaStatus").textContent = "";
-  document.getElementById("mpesaPhone").value = "";
+  
+  // Update manual M-Pesa text with the price
+  document.getElementById("mpesaAmountText").textContent = `$${botPrice}`;
 
-  // Set PayPal Link (Replace YOUR_PAYPAL_EMAIL with your actual PayPal email)
+  // Set PayPal Link with your email
   const paypalBtn = document.getElementById("paypalBtn");
-  paypalBtn.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=YOUR_PAYPAL_EMAIL&item_name=${encodeURIComponent(botName)}&amount=${botPrice}&currency_code=USD`;
+  paypalBtn.href = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=lilacflame47@gmail.com&item_name=${encodeURIComponent(botName)}&amount=${botPrice}&currency_code=USD`;
 
   // Show modal
   modal.classList.add("active");
@@ -329,8 +343,6 @@ function initPaymentModal() {
   const closeBtn = document.getElementById("closeModal");
   const mpesaBtn = document.getElementById("mpesaBtn");
   const mpesaInstructions = document.getElementById("mpesaInstructions");
-  const triggerStkBtn = document.getElementById("triggerStkBtn");
-  const mpesaStatus = document.getElementById("mpesaStatus");
 
   // Close modal events
   closeBtn.addEventListener("click", () => {
@@ -343,55 +355,12 @@ function initPaymentModal() {
 
   // Toggle M-Pesa instructions
   mpesaBtn.addEventListener("click", () => {
-    if (mpesaInstructions.style.display === "none") {
+    if (mpesaInstructions.style.display === "none" || mpesaInstructions.style.display === "") {
       mpesaInstructions.style.display = "block";
     } else {
       mpesaInstructions.style.display = "none";
     }
   });
-
-  // Handle M-Pesa Prompt (STK Push Simulation)
-  if (triggerStkBtn) {
-    triggerStkBtn.addEventListener("click", () => {
-      const phone = document.getElementById("mpesaPhone").value;
-      
-      if (!phone || phone.length < 9) {
-        mpesaStatus.style.color = "var(--danger)";
-        mpesaStatus.textContent = "Please enter a valid M-Pesa number.";
-        return;
-      }
-
-      // Show loading state
-      triggerStkBtn.textContent = "Sending prompt...";
-      triggerStkBtn.disabled = true;
-      mpesaStatus.style.color = "var(--primary)";
-      mpesaStatus.textContent = "Check your phone and enter your M-Pesa PIN.";
-
-      /* 
-        ========================================================
-        THIS IS WHERE YOUR BACKEND API GOES
-        ========================================================
-        In a real app, you would make a fetch() request to your server here.
-        fetch('https://your-backend.com/api/stkpush', {
-          method: 'POST',
-          body: JSON.stringify({ phone: phone, amount: 149 })
-        })
-        .then(res => res.json())
-        .then(data => { ... })
-      */
-
-      // --- SIMULATION FOR NOW (REMOVE WHEN YOU ADD BACKEND) ---
-      setTimeout(() => {
-        triggerStkBtn.textContent = "Prompt Sent!";
-        setTimeout(() => {
-          mpesaStatus.style.color = "var(--primary)";
-          mpesaStatus.textContent = "Payment Successful! (Simulation)";
-          triggerStkBtn.textContent = "Success! Download Bot";
-          // Here you would show them the download link
-        }, 3000);
-      }, 2000);
-    });
-  }
 }
 
 /* ===================== INITIALIZATION ===================== */

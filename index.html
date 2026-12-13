@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -199,7 +199,7 @@
       <h2>Need Help Choosing?</h2>
       <p>Tell us your broker, balance, and risk appetite. We'll recommend the right bot.</p>
     </div>
-    <form class="contact-form" id="contactForm" novalidate>
+    <form class="contact-form" id="contactForm" action="https://formspree.io/f/maejoybz" method="POST">
       <div class="form-row">
         <input type="text" name="name" placeholder="Your name" required />
         <input type="email" name="email" placeholder="Email address" required />
@@ -278,18 +278,14 @@
         </button>
       </div>
 
-      <!-- M-Pesa Instructions (Hidden by default) -->
+      <!-- M-Pesa Manual Instructions -->
       <div class="mpesa-instructions" id="mpesaInstructions" style="display: none;">
-        <h4>Pay via M-Pesa</h4>
-        <p style="margin-bottom: 15px; font-size: 0.9rem;">Enter your M-Pesa phone number below. You will receive a prompt on your phone to enter your PIN.</p>
-        
-        <input type="tel" id="mpesaPhone" placeholder="e.g. 0712345678" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: white; margin-bottom: 12px; outline: none;" />
-        
-        <button id="triggerStkBtn" class="pay-btn mpesa" style="width: 100%;">
-          Send Payment Prompt
-        </button>
-        
-        <p id="mpesaStatus" style="font-size: 0.85rem; text-align: center; margin-top: 10px; color: var(--amber);"></p>
+        <h4>Manual M-Pesa Payment</h4>
+        <p>1. Go to M-Pesa on your phone.</p>
+        <p>2. Select <strong>Send Money</strong>.</p>
+        <p>3. Send <strong id="mpesaAmountText">$0</strong> (in KES) to: <strong>+254 111 207 832</strong> (Name: Clifford)</p>
+        <p>4. Email the M-Pesa receipt/screenshot to <strong>lilacflame47@gmail.com</strong>.</p>
+        <p style="margin-top: 15px; color: var(--primary); font-weight: 600;">Once we verify the payment, we will send your bot and license key immediately!</p>
       </div>
     </div>
   </div>
