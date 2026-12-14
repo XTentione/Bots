@@ -437,3 +437,16 @@ document.addEventListener("DOMContentLoaded", () => {
   initPaymentModal();
   initScrollFeatures(); // 👈 Added the new function here
 });
+/* ===================== INITIALIZATION ===================== */
+document.addEventListener("DOMContentLoaded", () => {
+  // Only run functions if the elements exist on the current page
+  if (document.getElementById("botsGrid")) renderBots();
+  if (document.getElementById("faqList")) renderFAQ();
+  if (document.getElementById("navbar")) initNavbar();
+  if (document.querySelector('.nav-links a[href^="#"]')) initActiveNav();
+  if (document.querySelectorAll("[data-count]").length) initCounters();
+  if (document.querySelectorAll(".sparkline").length) initSparklines();
+  if (document.getElementById("contactForm")) initContactForm();
+  if (document.getElementById("paymentModal")) initPaymentModal();
+  if (document.getElementById("scrollTopBtn")) initScrollFeatures();
+});

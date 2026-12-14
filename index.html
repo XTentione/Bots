@@ -3,31 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
-  <!-- Primary SEO Meta Tags -->
   <title>AlgoEdge | Premium Forex Trading Bots</title>
-  <meta name="description" content="Automate your Forex trading with battle-tested Expert Advisors for MT4 & MT5. Strict risk management, low latency, and verified performance." />
-  <meta name="keywords" content="forex bots, expert advisors, MT4 EA, MT5 EA, algo trading, forex automation, XAUUSD bot, crypto trading bot" />
-  <meta name="author" content="AlgoEdge" />
-  <meta name="robots" content="index, follow" />
 
-  <!-- Open Graph / Facebook / WhatsApp Preview -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://algoedge.com/" />
-  <meta property="og:title" content="AlgoEdge | Premium Forex Trading Bots" />
-  <meta property="og:description" content="Battle-tested Expert Advisors engineered for consistency and risk control. No hype — just disciplined automation." />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=1200&auto=format&fit=crop" />
-
-  <!-- Twitter Preview -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AlgoEdge | Premium Forex Trading Bots" />
-  <meta name="twitter:description" content="Automate your Forex trading with battle-tested Expert Advisors for MT4 & MT5." />
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=1200&auto=format&fit=crop" />
-
-  <!-- Favicon (Tab Icon) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>" />
-
-  <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -60,19 +37,19 @@
     <!-- NAVBAR -->
     <header class="navbar" id="navbar">
       <div class="nav-inner">
-        <a href="#home" class="brand">
+        <a href="index.html" class="brand">
           <i class="fa-solid fa-chart-line"></i>
           <span>AlgoEdge</span>
         </a>
         <nav class="nav-links" id="navLinks">
-          <a href="#home">Home</a>
-          <a href="#bots">Bots</a>
-          <a href="#performance">Performance</a>
-          <a href="#how">How It Works</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contact">Contact</a>
+          <a href="index.html">Home</a>
+          <a href="index.html#bots">Bots</a>
+          <a href="index.html#performance">Performance</a>
+          <a href="tools.html">Tools</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="index.html#contact">Contact</a>
         </nav>
-        <a href="#bots" class="btn btn-primary nav-cta">Get a Bot</a>
+        <a href="index.html#bots" class="btn btn-primary nav-cta">Get a Bot</a>
         <button class="hamburger" id="hamburger" aria-label="Menu">
           <i class="fa-solid fa-bars"></i>
         </button>
@@ -94,7 +71,7 @@
       </p>
       <div class="hero-actions">
         <a href="#bots" class="btn btn-primary btn-lg">Browse Bots <i class="fa-solid fa-arrow-right"></i></a>
-        <a href="#performance" class="btn btn-ghost btn-lg">See Performance</a>
+        <a href="tools.html" class="btn btn-ghost btn-lg">Open Market Tools</a>
       </div>
       <div class="hero-stats">
         <div class="stat"><strong data-count="12">0</strong><span>EAs Live</span></div>
@@ -150,8 +127,6 @@
       <h2>Expert Advisors Built to Perform</h2>
       <p>Each bot is tuned for a specific market condition. Pick the one that fits your style.</p>
     </div>
-
-    <!-- Bots are injected here via JS with reveal classes -->
     <div class="bots-grid" id="botsGrid"></div>
   </section>
 
@@ -223,43 +198,6 @@
         </div>
         <div class="sparkline" data-points="15,18,25,22,38,35,48,45,58,55,65,72"></div>
       </div>
-    </div>
-  </section>
-
-  <!-- LIVE MARKET CHART -->
-  <section class="section" id="live-market">
-    <div class="section-head reveal">
-      <span class="eyebrow">Live Market</span>
-      <h2>Track the Markets in Real-Time</h2>
-      <p>See the exact data our algorithms use to make decisions.</p>
-    </div>
-    
-    <div class="chart-container reveal">
-      <!-- TradingView Widget BEGIN -->
-      <div class="tradingview-widget-container" id="tv-chart-container">
-        <div id="tradingview_chart"></div>
-        <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
-        <script type="text/javascript">
-          new TradingView.widget({
-            "autosize": true, 
-            "symbol": "OANDA:XAUUSD", 
-            "interval": "15",
-            "timezone": "Etc/UTC",
-            "theme": "dark",
-            "style": "1",
-            "locale": "en",
-            "toolbar_bg": "#0a0e17",
-            "enable_publishing": false,
-            "allow_symbol_change": true, 
-            "hide_side_toolbar": false,
-            "save_image": false,
-            "container_id": "tradingview_chart",
-            "backgroundColor": "rgba(10, 14, 23, 1)",
-            "gridColor": "rgba(255, 255, 255, 0.05)"
-          });
-        </script>
-      </div>
-      <!-- TradingView Widget END -->
     </div>
   </section>
 
@@ -346,9 +284,7 @@
       <span class="eyebrow">Questions</span>
       <h2>Frequently Asked</h2>
     </div>
-    <div class="faq-list reveal" id="faqList">
-      <!-- Injected by JS -->
-    </div>
+    <div class="faq-list reveal" id="faqList"></div>
   </section>
 
   <!-- CONTACT -->
@@ -380,7 +316,7 @@
   <footer class="footer">
     <div class="footer-grid">
       <div class="footer-brand reveal">
-        <a href="#home" class="brand">
+        <a href="index.html" class="brand">
           <i class="fa-solid fa-chart-line"></i>
           <span>AlgoEdge</span>
         </a>
@@ -394,6 +330,7 @@
       </div>
       <div class="footer-col reveal reveal-delay-2">
         <h4>Company</h4>
+        <a href="tools.html">Market Tools</a>
         <a href="#how">How It Works</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
@@ -446,7 +383,6 @@
   </div>
 
   <!-- ===================== LEGAL MODALS ===================== -->
-  
   <div class="modal-overlay" id="riskModal">
     <div class="modal-content legal-modal">
       <button class="close-modal" onclick="closeLegal('risk')"><i class="fa-solid fa-xmark"></i></button>
@@ -492,7 +428,7 @@
     </div>
   </div>
 
-  <!-- FLOATING WHATSAPP & SCROLL BUTTONS -->
+  <!-- FLOATING BUTTONS -->
   <a href="https://wa.me/254111207832" target="_blank" class="floating-whatsapp" aria-label="Chat on WhatsApp">
     <i class="fa-brands fa-whatsapp"></i>
   </a>

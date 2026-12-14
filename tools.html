@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Tools | AlgoEdge</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- FIXED HEADER WRAPPER -->
+  <div class="top-header" id="top-header">
+    
+    <!-- LIVE FOREX TICKER -->
+    <div class="ticker-wrap" id="tickerWrap">
+      <div class="ticker">
+        <div class="ticker__item">EUR/USD <span class="up">1.0842 ▲</span></div>
+        <div class="ticker__item">GBP/USD <span class="down">1.2610 ▼</span></div>
+        <div class="ticker__item">USD/JPY <span class="up">149.32 ▲</span></div>
+        <div class="ticker__item">XAU/USD <span class="up">2034.50 ▲</span></div>
+        <div class="ticker__item">US30 <span class="down">38,450 ▼</span></div>
+        <div class="ticker__item">BTC/USD <span class="up">64,200 ▲</span></div>
+        <div class="ticker__item">EUR/USD <span class="up">1.0842 ▲</span></div>
+        <div class="ticker__item">GBP/USD <span class="down">1.2610 ▼</span></div>
+        <div class="ticker__item">USD/JPY <span class="up">149.32 ▲</span></div>
+        <div class="ticker__item">XAU/USD <span class="up">2034.50 ▲</span></div>
+        <div class="ticker__item">US30 <span class="down">38,450 ▼</span></div>
+        <div class="ticker__item">BTC/USD <span class="up">64,200 ▲</span></div>
+      </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+      <div class="nav-inner">
+        <a href="index.html" class="brand">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>AlgoEdge</span>
+        </a>
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="index.html#bots">Bots</a>
+          <a href="index.html#performance">Performance</a>
+          <a href="tools.html" class="active">Tools</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="index.html#contact">Contact</a>
+        </nav>
+        <a href="index.html#bots" class="btn btn-primary nav-cta">Get a Bot</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </header>
+
+  </div>
+
+  <!-- TOOLS HERO -->
+  <section class="hero" style="min-height: 60vh; padding-top: 40px;">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <span class="pill"><i class="fa-solid fa-toolbox"></i> Trader Toolkit</span>
+      <h1>Live Market <span class="gradient-text">Charts & Tools</span></h1>
+      <p class="hero-sub">
+        Track live prices, analyze trends, and use the same data our algorithms rely on.
+      </p>
+    </div>
+  </section>
+
+  <!-- LIVE MARKET CHART -->
+  <section class="section" id="live-market" style="padding-top: 20px;">
+    <div class="chart-container">
+      <div class="tradingview-widget-container" id="tv-chart-container">
+        <div id="tradingview_chart"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+        <script type="text/javascript">
+          new TradingView.widget({
+            "autosize": true, 
+            "symbol": "OANDA:XAUUSD", 
+            "interval": "15",
+            "timezone": "Etc/UTC",
+            "theme": "dark",
+            "style": "1",
+            "locale": "en",
+            "toolbar_bg": "#0a0e17",
+            "enable_publishing": false,
+            "allow_symbol_change": true, 
+            "hide_side_toolbar": false,
+            "save_image": false,
+            "container_id": "tradingview_chart",
+            "backgroundColor": "rgba(10, 14, 23, 1)",
+            "gridColor": "rgba(255, 255, 255, 0.05)"
+          });
+        </script>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE TOOLS SECTION -->
+  <section class="section section-dark" style="padding-top: 60px;">
+    <div class="section-head reveal">
+      <span class="eyebrow">Extra Tools</span>
+      <h2>Everything You Need to Trade Smarter</h2>
+      <p>More tools coming soon for AlgoEdge members.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon"><i class="fa-solid fa-calculator"></i></div>
+        <h3>Lot Size Calculator</h3>
+        <p>Calculate the exact lot size based on your risk percentage and stop loss.</p>
+      </div>
+
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon"><i class="fa-solid fa-clock"></i></div>
+        <h3>Forex Market Hours</h3>
+        <p>Know exactly when Sydney, Tokyo, London, and New York sessions open.</p>
+      </div>
+
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon"><i class="fa-solid fa-calendar-days"></i></div>
+        <h3>Economic Calendar</h3>
+        <p>Track high-impact news releases that move the markets.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>AlgoEdge</span>
+        </a>
+        <p>Automated trading tools for serious traders. Built with discipline, not promises.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <a href="index.html#bots">Scalper</a>
+        <a href="index.html#bots">Trend</a>
+        <a href="index.html#bots">Grid</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="tools.html">Market Tools</a>
+        <a href="index.html#how">How It Works</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="index.html#">Risk Disclaimer</a>
+        <a href="index.html#">Terms of Service</a>
+        <a href="index.html#">Refund Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 AlgoEdge. All rights reserved.</p>
+      <p class="disclaimer">
+        <strong>Risk Warning:</strong> Trading Forex and CFDs carries a high level of risk and may
+        not be suitable for all investors. Past performance does not guarantee future results.
+        You may lose more than your initial investment.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
